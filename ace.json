@@ -1,3 +1,35 @@
-{ "name": "ace-beta-starter", "version": "0.1.0",
-  "services": [ { "name": "web", "command": "npm run dev", "port": 5173 } ],
-  "instance_init": { "runtime": "node", "build_tool": "npm" } }
+{
+  "version": 3,
+  "name": "ace-beta-starter",
+  "description": "ACE starter app: NestJS REST API + React (Vite) SPA.",
+  "stack": {
+    "languages": ["typescript"],
+    "framework": "nestjs+react"
+  },
+  "services": [
+    {
+      "name": "backend",
+      "type": "server",
+      "language": "typescript",
+      "cwd": "packages/backend",
+      "command": "pnpm start:dev",
+      "build_command": "pnpm build",
+      "port": 4000,
+      "health_check": "/api/health"
+    },
+    {
+      "name": "frontend",
+      "type": "static",
+      "language": "typescript",
+      "cwd": "packages/frontend",
+      "command": "pnpm dev",
+      "build_command": "pnpm build",
+      "port": 5173
+    }
+  ],
+  "instance_init": {
+    "runtime": "node-20",
+    "build_tool": "pnpm",
+    "setup_script": "ace-setup.sh"
+  }
+}
