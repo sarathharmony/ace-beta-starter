@@ -1,0 +1,3 @@
+{ "name": "ace-beta-starter", "version": "0.1.0",
+  "services": [ { "name": "web", "command": "npm run dev", "port": 5173 } ],
+  "instance_init": { "runtime": "node", "build_tool": "npm" } }
